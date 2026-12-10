@@ -1,6 +1,6 @@
 """Тесты на примерах конфигураций из папки examples."""
 
-import xml.etree.ElementTree as ET
+from xml.etree.ElementTree import parse, tostring
 from pathlib import Path
 
 import pytest
@@ -17,7 +17,7 @@ def translate_example(tmp_path, name):
     output = tmp_path / "out.xml"
     source = EXAMPLES_DIR / name
     assert main(["-i", str(source), "-o", str(output)]) == EXIT_OK
-    return ET.parse(output).getroot()
+    return parse(output).getroot()
 
 
 def test_examples_exist():
@@ -38,7 +38,7 @@ def test_webserver_constants(tmp_path):
     xpath = "entry[@name='{}']/dict/entry[@name='LIMITS']/dict"
     main_limits = root.find(xpath.format("SERVER"))
     backup_limits = root.find(xpath.format("BACKUP"))
-    assert ET.tostring(main_limits) == ET.tostring(backup_limits)
+    assert tostring(main_limits) == tostring(backup_limits)
 
 
 def test_planet_number_forms(tmp_path):

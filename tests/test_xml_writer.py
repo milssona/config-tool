@@ -1,6 +1,6 @@
 """Тесты формирования XML."""
 
-import xml.etree.ElementTree as ET
+from xml.etree.ElementTree import fromstring
 
 from config_tool.evaluator import Number
 from config_tool.xml_writer import to_xml
@@ -8,7 +8,7 @@ from config_tool.xml_writer import to_xml
 
 def parse_xml(text):
     """Разбирает XML и тем самым проверяет его корректность."""
-    return ET.fromstring(text.encode("utf-8"))
+    return fromstring(text.encode("utf-8"))
 
 
 def test_number_document():

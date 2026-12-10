@@ -3,7 +3,7 @@
 import os
 import subprocess
 import sys
-import xml.etree.ElementTree as ET
+from xml.etree.ElementTree import parse
 from pathlib import Path
 
 import pytest
@@ -27,7 +27,7 @@ def test_success(tmp_path):
     """Корректный вход даёт код 0 и XML-файл."""
     code, output = run_cli(tmp_path, "var A := 1; { X = !(A); }")
     assert code == EXIT_OK
-    root = ET.parse(output).getroot()
+    root = parse(output).getroot()
     assert root.find("entry/number").text == "1"
 
 
